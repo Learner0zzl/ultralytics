@@ -7,10 +7,10 @@ from ultralytics import YOLO
 # Step0. 初始化
 ONLY_SPLIT = True
 # split param
-project = "福源硅石矿"
-subset = "0529_a1b15"
-dataset = "55_FY_Si_cls"
-val_ratio = -1
+project = "杭州鸿尊云母"
+subset = "0605_a1b30_v2"
+dataset = "42_HZ_YM_cls"
+val_ratio = 0.2
 split_batch = 8
 # train param
 date = "0521"

@@ -1,7 +1,7 @@
 from ultralytics import YOLO
 
 dataset = "51_AGT_Ag_cls"
-name = "0522_e150_i320_b16"
+name = "0603_e150_i320_b16"
 # Load the YOLO11 model
 model_path = rf"E:\Git\ultralytics\runs\classify\{dataset}\{name}\weights\best.pt"
 model = YOLO(model_path)
