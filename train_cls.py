@@ -7,9 +7,9 @@ from ultralytics import YOLO
 # Step0. 初始化
 ONLY_SPLIT = True
 # split param
-project = "杭州鸿尊云母"
-subset = "0605_a1b30_v2"
-dataset = "42_HZ_YM_cls"
+project = "龙胜金矿"
+subset = "0608_a1.2b12"
+dataset = "58_LS_Au_cls"
 val_ratio = 0.2
 split_batch = 8
 # train param
@@ -29,7 +29,7 @@ def yolo_classify_split():
     split_img_for_yolo_classify(src_dir, dst_dir, val_ratio=val_ratio, batch_size=split_batch, mode="copy")
     if ONLY_SPLIT:
         project_dir = r"E:\Git\ultralytics\project"
-        src = rf"{project_dir}\39_MT_M_cls"  # 分类用 39_MT_M_cls
+        src = rf"{project_dir}\58_LS_Au_cls"  # 分类用 58_LS_Au_cls
         dst = rf"{project_dir}\{dataset}"
         if not osp.exists(dst):
             shutil.copytree(
