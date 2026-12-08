@@ -1,4 +1,10 @@
-from ultralytics import YOLO
+import os
+import shutil
+import cv2
+from pathlib import Path
+from ZLutils import find_files_by_ext
+
+# from ultralytics import YOLO
 
 
 if __name__ == '__main__':
@@ -34,5 +40,97 @@ if __name__ == '__main__':
     #
     # net = models.efficientnet_b0(pretrained=False)
     # torch.onnx.export(net, torch.randn(1, 3, 224, 224), "effb0.onnx")
+
+    # img = cv2.imread(r"E:\Data\aluminum\1\cal_1400_128\10.png")
+    # roi = img[2:40, 570:619]
+    # # roi = img[20:48, 669:708]
+    # cv2.imwrite(r"E:\Data\aluminum\1\1400_10_1.png", roi)
+
+    # tmp
+    # color_map = {
+    #     '0': "乳白",
+    #     '1': "大白",
+    #     '2': "小白",
+    #     '3': "杂物",
+    #     '4': "红",
+    #     '5': "绿",
+    #     '6': "花",
+    #     '7': "蓝",
+    #     '8': "透明",
+    #     '9': "黄",
+    #     '10': "黑色"
+    # }
+    # color_map = {
+    #     '0': "乳白",
+    #     '1': "大白",
+    #     '2': "红",
+    #     '3': "绿",
+    #     '4': "花",
+    #     '5': "蓝",
+    #     '6': "透明",
+    #     '7': "黄",
+    #     '8': "黑色"
+    # }
+    # import os
+    # root_dir = r"E:\Data\Plastic\ColorCls\1103\images\train"
+    # for _dir in os.listdir(root_dir):
+    #     src = os.path.join(root_dir, _dir)
+    #     dst = os.path.join(root_dir, color_map[_dir])
+    #     os.rename(src, dst)
+    #
+
+    # 对齐数据集
+    # src_dirs = r"E:\Data\Plastic\ColorCls\1102\raw"
+    # target_dirs = [
+    #     r"E:\Data\Plastic\SegData\0903\raw_crop\color_classify_result_cfg0903_v2.3",
+    #     r"E:\Data\Plastic\SegData\0910\raw_crop\color_classify_result_cfg0903_v2.3",
+    #     r"E:\Data\Plastic\SegData\0917\raw_crop\color_classify_result_cfg0903_v2.3"
+    # ]
+    # dst_dir = r"E:\Data\Plastic\ColorCls\1102\raw\模糊"
+    # os.makedirs(dst_dir, exist_ok=True)
+    # img_paths = find_files_by_ext(src_dirs, ".png", mode="dict")
+    # tar_paths = dict()
+    # for target_dir in target_dirs:
+    #     paths = find_files_by_ext(target_dir, ".png", mode="dict")
+    #     tar_paths.update(paths)
+    # num0, num1, num2, num3 = 0, 0, 0, 0
+    # names = img_paths.keys() | tar_paths.keys()
+    # for name in names:
+    #     if name in img_paths and name in tar_paths:
+    #         num0 += 1
+    #     elif name in img_paths:
+    #         num1 += 1
+    #     elif name in tar_paths:
+    #         num2 += 1
+    #         shutil.copy2(tar_paths[name], dst_dir)
+    #     else:
+    #         num3 += 1
+    #
+    # print(f"数据集中共{len(img_paths)}个样本，有{num0}个样本在目标文件夹中")
+    # print(f"其余有{num1}个样本在源文件夹中，{num2}个样本在目标文件夹中，{num3}个样本在两个文件夹中都没有")
+
+    # src_dir1 = r"E:\Data\Plastic\ColorCls\1102\raw"
+    # src_dir2 = r"E:\Data\Plastic\ColorCls\1103\raw"
+    # src_dir1 = r"E:\Data\Plastic\ColorCls\1102\images\val"
+    # src_dir2 = r"E:\Data\Plastic\ColorCls\1103\images\val"
+    # img_paths1 = find_files_by_ext(src_dir1, ".png", mode="dict")
+    # img_paths2 = find_files_by_ext(src_dir2, ".png", mode="dict")
+    # num = 0
+    # for name in img_paths2.keys():
+    #     if name in img_paths1:
+    #         cls1 = Path(img_paths1[name]).parent.name
+    #         cls2 = Path(img_paths2[name]).parent.name
+    #         if cls1 != cls2:
+    #             print(name, cls1, cls2)
+    #             # shutil.move(img_paths2[name], os.path.join(src_dir2, cls1))
+    #     else:
+    #         print(name, "不在src1中")
+    #         # shutil.move(img_paths2[name], src_dir2)
+
+        # try:
+        #     if name in img_paths1:
+        #         shutil.move(img_paths2[name], r"E:\Data\Plastic\ColorCls\1103\模糊")
+        # except:
+        #     pass
 
     pass

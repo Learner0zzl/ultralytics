@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
 import os.path as osp
 import shutil
-from my_utils import split_img_for_yolo_classify
+from ZLutils import split_img_for_yolo_classify
 from ultralytics import YOLO
 
 # Step0. 初始化
 ONLY_SPLIT = True
 # split param
-project = "龙胜金矿"
-subset = "0608_a1.2b12"
-dataset = "58_LS_Au_cls"
+project = "阿荣旗石灰石"
+subset = "1102_a1.5b12"
+dataset = "59_ARQ_CaCO3_cls"
 val_ratio = 0.2
 split_batch = 8
 # train param
-date = "0521"
+date = "1102"
 epochs = 150
 imgsz = 320
 batch = 16
